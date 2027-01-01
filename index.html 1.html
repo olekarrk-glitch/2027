@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy New Year 2027 ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: radial-gradient(circle at center, #29105c, #080018 75%);
+    color: white;
+    min-height: 100vh;
+    overflow: hidden;
+    text-align: center;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.card {
+    width: 100%;
+    max-width: 520px;
+    padding: 35px 25px;
+    border: 2px solid rgba(255, 215, 0, 0.6);
+    border-radius: 25px;
+    background: rgba(30, 10, 65, 0.83);
+    box-shadow: 0 0 35px #a020f0;
+    backdrop-filter: blur(8px);
+}
+
+h1 {
+    font-size: clamp(32px, 8vw, 48px);
+    color: gold;
+    text-shadow: 0 0 15px orange, 0 0 30px red;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px gold; }
+    to { text-shadow: 0 0 30px orange, 0 0 45px red; }
+}
+
+.year {
+    font-size: clamp(65px, 16vw, 100px);
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 0 20px gold, 0 0 40px #ff1493;
+    margin: 12px 0;
+}
+
+.friend {
+    font-size: 26px;
+    color: #ff9ed2;
+    margin: 18px 0;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 15px 0;
+}
+
+button {
+    background: linear-gradient(45deg, #ff0080, #ffe100);
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    margin: 12px 5px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 18px #ff1493;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 30px gold;
+}
+
+#surprise {
+    display: none;
+    margin-top: 20px;
+    color: #ffe66d;
+    font-size: 19px;
+    line-height: 1.8;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.footer {
+    margin-top: 20px;
+    color: #ffd6ec;
+    font-size: 13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+<div class="card">
+
+    <h1>🎉 HAPPY NEW YEAR 🎉</h1>
+
+    <div class="year">2027</div>
+
+    <div class="friend">
+        Dear Beautiful Friend ❤️
+    </div>
+
+    <p>
+        May your life shine brighter than the fireworks
+        and your dreams fly higher than the rockets! 🚀
+    </p>
+
+    <p>
+        May 2027 bring you endless smiles,
+        success, love and unforgettable memories. 🌹
+    </p>
+
+    <h2>🥳 Welcome 2027! 🥳</h2>
+
+    <button onclick="grandCelebration()">
+        🚀 Launch Fireworks
+    </button>
+
+    <button onclick="showSurprise()">
+        💝 Special Surprise
+    </button>
+
+    <div id="surprise">
+        ❤️ You are a wonderful person! ❤️<br>
+        Never stop smiling.<br>
+        Keep shining like a beautiful star! ✨<br>
+        Wishing you 365 days of happiness! 🥰
+    </div>
+
+    <div class="footer">
+        Made with ❤️ Just for you
+    </div>
+
+</div>
+</div>
+
+<script>
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let rockets = [];
+let particles = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+// Create rocket
+function launchRocket() {
+    rockets.push({
+        x: Math.random() * canvas.width,
+        y: canvas.height,
+        targetY: Math.random() * canvas.height * 0.45 + 50,
+        speed: 6 + Math.random() * 3,
+        hue: Math.random() * 360
+    });
+}
+
+// Create explosion
+function explode(x, y, hue) {
+    for (let i = 0; i < 90; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5 + 1;
+
+        particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 100,
+            hue: hue,
+            size: Math.random() * 3 + 1
+        });
+    }
+}
+
+// Animation
+function animate() {
+    ctx.fillStyle = "rgba(8, 0, 24, 0.18)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    rockets.forEach((rocket, index) => {
+
+        rocket.y -= rocket.speed;
+
+        ctx.fillStyle = `hsl(${rocket.hue},100%,65%)`;
+        ctx.shadowBlur = 15;
+        ctx.shadowColor = "orange";
+
+        ctx.beginPath();
+        ctx.arc(rocket.x, rocket.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (rocket.y <= rocket.targetY) {
+            explode(rocket.x, rocket.y, rocket.hue);
+            rockets.splice(index, 1);
+        }
+    });
+
+    particles.forEach((p, index) => {
+
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.035;
+        p.life -= 1.3;
+
+        ctx.globalAlpha = Math.max(0, p.life / 100);
+        ctx.fillStyle = `hsl(${p.hue},100%,65%)`;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = `hsl(${p.hue},100%,60%)`;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.life <= 0) {
+            particles.splice(index, 1);
+        }
+    });
+
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+// Automatic fireworks
+setInterval(() => {
+    launchRocket();
+}, 900);
+
+// Grand celebration button
+function grandCelebration() {
+
+    for (let i = 0; i < 15; i++) {
+        setTimeout(launchRocket, i * 180);
+    }
+
+}
+
+// Surprise message
+function showSurprise() {
+
+    document.getElementById("surprise").style.display = "block";
+
+    grandCelebration();
+
+}
+
+</script>
+
+</body>
+</html>
